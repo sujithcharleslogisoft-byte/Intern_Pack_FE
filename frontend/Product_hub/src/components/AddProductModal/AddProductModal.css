@@ -1,0 +1,277 @@
+/* Modal overlay */
+.product-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+  padding: 20px;
+}
+
+/* Modal Content Container */
+.product-modal-content {
+  background-color: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modal Header */
+.product-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.product-modal-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.product-modal-close-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-modal-close-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Scroll Area for fields */
+.product-modal-scroll-area {
+  padding: 24px;
+  overflow-y: auto;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: calc(90vh - 140px); /* header + footer padding height offset */
+}
+
+/* Reuse the AddProduct form card formatting */
+.product-modal-scroll-area .form-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.product-modal-scroll-area .form-card h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 4px 0;
+}
+
+.product-modal-scroll-area .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.product-modal-scroll-area .form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.product-modal-scroll-area .form-group input[type="text"],
+.product-modal-scroll-area .form-group input[type="number"],
+.product-modal-scroll-area .form-group select,
+.product-modal-scroll-area .form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.product-modal-scroll-area .form-group input:focus,
+.product-modal-scroll-area .form-group select:focus,
+.product-modal-scroll-area .form-group textarea:focus {
+  border-color: #3b82f6;
+}
+
+.product-modal-scroll-area .req {
+  color: #ef4444;
+}
+
+.product-modal-scroll-area .label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-modal-scroll-area .optional-tag {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.product-modal-scroll-area .pricing-row {
+  display: flex;
+  gap: 16px;
+}
+
+.product-modal-scroll-area .val-input-wrapper {
+  flex: 1;
+}
+
+.product-modal-scroll-area .price-input-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.product-modal-scroll-area .currency-prefix {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.product-modal-scroll-area .price-input-container input {
+  padding-left: 28px !important;
+  width: 100%;
+}
+
+.product-modal-scroll-area .max-half-width {
+  max-width: 50%;
+}
+
+/* File upload */
+.product-modal-scroll-area .upload-dropzone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  background-color: #ffffff;
+}
+
+.product-modal-scroll-area .upload-dropzone:hover {
+  border-color: #3b82f6;
+  background-color: #f8fafc;
+}
+
+.product-modal-scroll-area .upload-icon {
+  color: #64748b;
+}
+
+.product-modal-scroll-area .upload-text {
+  font-size: 14px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.product-modal-scroll-area .hidden-file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.product-modal-scroll-area .uploaded-file-name {
+  font-size: 12px;
+  color: #22c55e;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.product-modal-scroll-area .info-icon {
+  color: #94a3b8;
+}
+
+.product-modal-scroll-area .error-border {
+  border-color: #ef4444 !important;
+}
+
+.product-modal-scroll-area .field-error-text {
+  font-size: 11px;
+  color: #ef4444;
+  margin-top: 4px;
+}
+
+/* Modal Footer */
+.product-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.product-modal-footer .cancel-btn {
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.product-modal-footer .cancel-btn:hover {
+  background-color: #f1f5f9;
+}
+
+.product-modal-footer .save-btn {
+  background-color: #3b82f6;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.product-modal-footer .save-btn:hover {
+  background-color: #2563eb;
+}
+
+.product-modal-footer button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

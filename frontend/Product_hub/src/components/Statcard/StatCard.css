@@ -1,12 +1,17 @@
 .stat-card {
-  background-color: #ffffff;
+  background: #fff;
   border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  gap: 18px;
+  box-shadow: 0 4px 6px rgba(0,0,0,.05);
+  transition: all .25s ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 10px 20px rgba(0,0,0,.08);
 }
 
 .stat-card-header {
@@ -16,60 +21,79 @@
 }
 
 .icon-container {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;   
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 }
 
-/* Dynamic background styles mapping to props */
-.icon-bg-blue { background-color: #EEF2FF; color: #3b82f6; }
-.icon-bg-cyan { background-color: #ECFDF5; color: #059669; }
-.icon-bg-red { background-color: #FEF2F2; color: #DC2626; }
-.icon-bg-orange { background-color: #FFF7ED; color: #D97706; }
+/* Background Variants */
+
+.icon-bg-blue {
+  background:#EEF2FF;
+  color:#3b82f6;
+}
+
+.icon-bg-cyan {
+  background:#ECFDF5;
+  color:#059669;
+}
+
+.icon-bg-red {
+  background:#FEF2F2;
+  color:#DC2626;
+}
+
+.icon-bg-orange {
+  background:#FFF7ED;
+  color:#D97706;
+}
+
+/* Trend Badge */
 
 .trend-badge {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:600;
 }
 
 .trend-up {
-  color: #15803D;
-  background-color: #DCFCE7;
+  color:#15803D;
+  background:#DCFCE7;
 }
 
 .trend-down {
-  color: #B91C1C;
-  background-color: #FEE2E2;
+  color:#B91C1C;
+  background:#FEE2E2;
 }
 
 .trend-neutral {
-  color: #4B5563;
-  background-color: #F3F4F6;
+  color:#4B5563;
+  background:#F3F4F6;
 }
 
+/* Body */
+
 .stat-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
 }
 
 .stat-label {
-  font-size: 13px;
-  color: #666666;
-  font-weight: 500;
+  color:#666;
+  font-size:13px;
+  font-weight:500;
 }
 
 .stat-value {
-  font-size: 24px;
-  font-weight: 700;
-  color: #333333;
+  font-size:28px;
+  font-weight:700;
+  color:#222;
 }
-

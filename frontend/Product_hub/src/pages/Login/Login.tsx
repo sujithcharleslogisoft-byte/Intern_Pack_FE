@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 // import "./Login.css";
 
@@ -15,86 +15,92 @@ function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
- const handleLogin = async () => {
-  setLoading(true);
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
 
-  try {
-    const response = await fetch("http://127.0.0.1:8000/api/login/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({  
-        username,
-        password,
-      }),
-    });
+    try {
+      const response = await fetch("/api/login/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({  
+          username,
+          password,
+        }),
+      });
 
-    const data = await response.json();
-    localStorage.setItem("token", data.token);
+      const data = await response.json();
 
+      if (!response.ok) {
+        throw new Error(data.detail || "Login failed");
+      }
 
-    if (!response.ok) {
-      throw new Error(data.detail || "Login failed");
+      console.log("Login Success:", data);
+
+      const accessToken = data.access || data.token;
+      if (accessToken) {
+        localStorage.setItem("access_token", accessToken);
+        localStorage.setItem("token", accessToken);
+      }
+      if (data.refresh) {
+        localStorage.setItem("refresh_token", data.refresh);
+      }
+
+      console.log("Login Successful");
+      navigate("/dashboard");
+
+    } catch (error) {
+      console.error(error);
+      console.log(error instanceof Error ? error.message : "An unknown error occurred");
+    } finally {
+      setLoading(false);
     }
-
-    console.log("Login Success:", data);
-
-    if (data.token) {
-      localStorage.setItem("token", data.token);
-    }
-
-    alert("Login Successful");
-
-
-  } catch (error) {
-    console.error(error);
-    alert(error.message);
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   return (
     <div className="login-page">
       <AuthLayout>
         <AuthCard>
-        <Header
-        title="Welcome back"
-        subtitle="Log in to your ProductHub account."
-        />
+          <Header
+            title="Welcome back"
+            subtitle="Log in to your ProductHub account."
+          />
 
-        <Input
-        label="Username"
-        placeholder="Enter your username"
-        value={username}
-        onChange={setUsername}
-        required
-        />
+          <form onSubmit={handleLogin} style={{ width: "100%", display: "flex", flexDirection: "column" }}>
+            <Input
+              label="Username"
+              placeholder="Enter your username"
+              value={username}
+              onChange={setUsername}
+              required
+            />
 
-        <PasswordInput
-          label="Password"
-          placeholder="Enter your password"
-          value={password}
-          onChange={setPassword}
-          required
-        />
+            <PasswordInput
+              label="Password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={setPassword}
+              required
+            />
 
-        <div className="forgot-password">
-          <a href="/forgot-password">Forgot Password?</a>
-        </div>
+            <div className="forgot-password">
+              <a href="/forgot-password">Forgot Password?</a>
+            </div>
 
-        <Button onClick={handleLogin} disabled={loading}>
-          {loading? "Signing in...": "Sign In"}
-        </Button>
+            <Button type="submit" disabled={loading}>
+              {loading ? "Signing in..." : "Sign In"}
+            </Button>
+          </form>
 
-
-        <div className="signup-text">
-          Don't have an account?{" "}
-         <Link to="/signup">Sign Up</Link>
-        </div>
-      </AuthCard>
+          <div className="signup-text">
+            Don't have an account?{" "}
+            <Link to="/signup">Sign Up</Link>
+          </div>
+        </AuthCard>
       </AuthLayout>
     </div>
   );

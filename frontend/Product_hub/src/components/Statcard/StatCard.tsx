@@ -1,10 +1,10 @@
 import { TrendingUp, TrendingDown } from "lucide-react";
-// import './StatCard.css'
+import './StatCard.css'
 
 export interface StatCardProps {
   title: string;
   value: string;
-  change?: string;
+  change?: string | null;
   isPositive?: boolean;
   icon: React.ReactNode;
   iconBgType?: "blue" | "cyan" | "red" | "orange";

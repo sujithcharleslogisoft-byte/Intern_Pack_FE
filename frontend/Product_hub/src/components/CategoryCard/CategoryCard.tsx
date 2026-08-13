@@ -21,11 +21,11 @@ export function CategoryCard({ category, onEdit, onDelete }: CategoryCardProps) 
 
   return (
     <div className="category-card">
-      {/* 1. Header & Dropdown Actions Menu */}
       <div className="cat-card-header">
         <div className="cat-icon-wrapper">
           {category.icon}
         </div>
+
         <div className="menu-container">
           <button className="menu-btn" onClick={() => setShowMenu(prev => !prev)}>
             <MoreVertical size={18} />
@@ -37,11 +37,11 @@ export function CategoryCard({ category, onEdit, onDelete }: CategoryCardProps) 
               <ul className="dropdown-menu">
                 <li onClick={() => { onEdit(category.id); setShowMenu(false); }}>
                   <Edit2 size={14} />
-                  <span>Edit</span>
+                  <p>Edit</p>
                 </li>
                 <li className="delete-item" onClick={() => { onDelete(category.id); setShowMenu(false); }}>
                   <Trash2 size={14} />
-                  <span>Delete</span>
+                  <p>Delete</p>
                 </li>
               </ul>
             </>
@@ -49,18 +49,17 @@ export function CategoryCard({ category, onEdit, onDelete }: CategoryCardProps) 
         </div>
       </div>
 
-      {/* 2. Title and Description */}
       <div className="cat-card-body">
         <h3 className="cat-title">{category.name}</h3>
         <p className="cat-description">{category.description}</p>
       </div>
 
-      {/* 3. Footer */}
       <footer className="cat-card-footer">
         <div className="item-count">
           <Package size={16} />
-          <span>{category.itemCount.toLocaleString()} items</span>
+          <p>{category.itemCount.toLocaleString()} items</p>
         </div>
+
         <button className="edit-text-btn" onClick={() => onEdit(category.id)}>
           EDIT
         </button>

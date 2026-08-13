@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { Laptop, Sofa, Shirt } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Sparkles, Laptop, Sofa, Shirt } from "lucide-react";
 import DashboardLayout from "../../layouts/DashboardLayout/DashboardLayout";
+import { getCategories, createCategory, updateCategory } from "../../services/api";
 import "./Categories.css";
 
 interface Category {
@@ -12,18 +13,19 @@ interface Category {
 }
 
 function CategoryCard({ 
-  category, 
+  category,
   onEdit, 
-  onDelete 
+  onDelete
 }: { 
   category: Category; 
-  onEdit: (id: string) => void; 
-  onDelete: (id: string) => void; 
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
 }) {
   const getIcon = (name: string) => {
     if (name === "laptop") return <Laptop size={24} />;
     if (name === "sofa") return <Sofa size={24} />;
     if (name === "shirt") return <Shirt size={24} />;
+    if (name === "sparkles") return <Sparkles size={24} />;
     return null;
   };
 
@@ -50,45 +52,98 @@ function CategoryCard({
 }
 
 export function Categories() {
-  const [categories, setCategories] = useState<Category[]>([
-    {
-      id: "1",
-      name: "Electronics",
-      description: "Smartphones, laptops, and smart home devices.",
-      itemCount: 1248,
-      iconName: "laptop",
-    },
-    {
-      id: "2",
-      name: "Furniture",
-      description: "Seating, tables, beds, and storage solutions.",
-      itemCount: 856,
-      iconName: "sofa",
-    },
-    {
-      id: "3",
-      name: "Apparel",
-      description: "Men's, women's, and children's clothing.",
-      itemCount: 3102,
-      iconName: "shirt",
-    },
-  ]);
-
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchText, setSearchText] = useState("");
 
-  const handleEdit = (id: string) => {
-    alert("Editing category: " + id);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [categoryImage, setCategoryImage] = useState<File | null>(null);
+  const [categoryToEdit, setCategoryToEdit] = useState<any | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const fetchCategories = async () => {
+    try {
+      setLoading(true);
+      const data = await getCategories();
+      
+      const getIconName = (name: string) => {
+        const lowercaseName = name.toLowerCase();
+        if (lowercaseName.includes("elec") || lowercaseName.includes("phone") || lowercaseName.includes("mobile") || lowercaseName.includes("laptop")) return "laptop";
+        if (lowercaseName.includes("furn") || lowercaseName.includes("sofa") || lowercaseName.includes("chair")) return "sofa";
+        if (lowercaseName.includes("apparel") || lowercaseName.includes("cloth") || lowercaseName.includes("shirt")) return "shirt";
+        return "sparkles";
+      };
+
+      const mapped = data.map((cat: any) => ({
+        id: String(cat.id),
+        name: cat.name,
+        description: `Product category for ${cat.name}`,
+        itemCount: 0,
+        iconName: getIconName(cat.name),
+      }));
+      setCategories(mapped);
+    } catch (err) {
+      console.error("Failed to load categories:", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
+  useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  // handleEdit and handleDelete Functions
+  const handleEdit = (id: string) => {
+    const cat = categories.find(c => c.id === id);
+    if (cat) {
+      setCategoryToEdit(cat);
+      setNewCategoryName(cat.name);
+      setCategoryImage(null);
+      setIsModalOpen(true);
+    }
+  };
   const handleDelete = (id: string) => {
     if (window.confirm("Are you sure you want to delete this category?")) {
       const filtered = categories.filter(c => c.id !== id);
       setCategories(filtered);
     }
   };
-
+  // handleAdd Function
   const handleAdd = () => {
-    alert("Add new category clicked!");
+    setCategoryToEdit(null);
+    setNewCategoryName("");
+    setCategoryImage(null);
+    setIsModalOpen(true);
+  };
+
+  const handleSaveCategory = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCategoryName.trim()) {
+      alert("Please enter a category name.");
+      return;
+    }
+
+    try {
+      setIsSaving(true);
+      if (categoryToEdit) {
+        await updateCategory(parseInt(categoryToEdit.id), newCategoryName, categoryImage);
+        alert("Category updated successfully!");
+      } else {
+        await createCategory(newCategoryName, categoryImage);
+        alert("Category added successfully!");
+      }
+      setIsModalOpen(false);
+      setNewCategoryName("");
+      setCategoryImage(null);
+      setCategoryToEdit(null);
+      fetchCategories();
+    } catch (err) {
+      alert("Failed to save category: " + (err as Error).message);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const filteredCategories = categories.filter(c => 
@@ -110,8 +165,8 @@ export function Categories() {
 
         <div className="search-box-container">
           <input 
-            type="text" 
-            placeholder="Search categories..." 
+            type="text"
+            placeholder="Search categories..."
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             className="search-input"
@@ -119,7 +174,11 @@ export function Categories() {
         </div>
 
         <div className="categories-grid">
-          {filteredCategories.length > 0 ? (
+          {loading ? (
+            <p style={{ gridColumn: "1 / -1", textAlign: "center", color: "#666", padding: "32px" }}>
+              Loading categories...
+            </p>
+          ) : filteredCategories.length > 0 ? (
             filteredCategories.map(cat => (
               <CategoryCard 
                 key={cat.id} 
@@ -133,6 +192,64 @@ export function Categories() {
           )}
         </div>
       </div>
+
+      {isModalOpen && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <h2>{categoryToEdit ? "Edit Category" : "Add New Category"}</h2>
+            <form onSubmit={handleSaveCategory} className="modal-form">
+              <div className="modal-form-group">
+                <label htmlFor="catName">Category Name *</label>
+                <input 
+                  id="catName"
+                  type="text" 
+                  required
+                  placeholder="e.g. Health & Fitness"
+                  value={newCategoryName}
+                  onChange={(e) => setNewCategoryName(e.target.value)}
+                />
+              </div>
+
+              <div className="modal-form-group">
+                <label htmlFor="catImage">Category Image (Optional)</label>
+                <input 
+                  id="catImage"
+                  type="file" 
+                  accept="image/*"
+                  onChange={(e) => {
+                    if (e.target.files && e.target.files.length > 0) {
+                      setCategoryImage(e.target.files[0]);
+                    }
+                  }}
+                />
+              </div>
+
+              <div className="modal-actions">
+                <button 
+                  type="button" 
+                  className="modal-cancel-btn" 
+                  onClick={() => {
+                    setIsModalOpen(false);
+                    setNewCategoryName("");
+                    setCategoryImage(null);
+                    setCategoryToEdit(null);
+                  }}
+                  disabled={isSaving}
+                >
+                  Cancel
+                </button>
+                <button 
+                  type="submit" 
+                  className="modal-submit-btn"
+                  disabled={isSaving}
+                >
+                  {isSaving ? "Saving..." : categoryToEdit ? "Save Changes" : "Save Category"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </DashboardLayout>
   );
 }
